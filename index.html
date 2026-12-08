@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Two-Factor Authentication UI Upgrade</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>TWO-FACTOR AUTHENTICATION<br>UI UPGRADE</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <section class="comparison" aria-label="Basic and premium two-factor authentication interfaces">
+    <div class="demo-column">
+      <h2>BASIC 2FA UI</h2>
+      <article class="auth-card basic-card">
+        <div class="security-badge basic-badge" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M24 4 40 10v12c0 10-6.8 17.4-16 22C14.8 39.4 8 32 8 22V10L24 4Z"/><path class="shield-cut" d="M24 11v25c6.1-3.4 10-8.4 10-15v-7l-10-3Z"/><path class="lock" d="M20 22v-3a4 4 0 0 1 8 0v3m-9 0h10v9H19z"/></svg>
+        </div>
+        <h3>Two-Factor Authentication</h3>
+        <p class="description">Enter the 6-digit code from your<br class="desktop-break"> authentication app.</p>
+        <div class="otp-container basic-otp" data-otp="basic" aria-label="Basic six digit verification code">
+          <input aria-label="Digit 1" inputmode="numeric" maxlength="1" autocomplete="one-time-code">
+          <input aria-label="Digit 2" inputmode="numeric" maxlength="1">
+          <input aria-label="Digit 3" inputmode="numeric" maxlength="1">
+          <input aria-label="Digit 4" inputmode="numeric" maxlength="1">
+          <input aria-label="Digit 5" inputmode="numeric" maxlength="1">
+          <input aria-label="Digit 6" inputmode="numeric" maxlength="1">
+        </div>
+        <button class="basic-verify" type="button">Verify</button>
+        <p class="resend-line">Didn't receive the code? <button class="link-button basic-resend" type="button">Resend</button></p>
+        <p class="success-message basic-success" role="status" aria-live="polite"><span class="success-check">✓</span> Verification Successful</p>
+        <p class="error-message basic-error" role="alert"></p>
+      </article>
+    </div>
+
+    <div class="demo-column">
+      <h2>PREMIUM 2FA UI</h2>
+      <article class="auth-card premium-card">
+        <div class="premium-default-view">
+          <div class="card-top"><button class="back-button" type="button" aria-label="Back">‹</button><span class="tiny-shield" aria-hidden="true">◈</span></div>
+          <div class="security-badge premium-badge" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="12"/><path d="M16 22v-4a8 8 0 0 1 16 0v4m-18 0h20v14H14z"/></svg>
+          </div>
+          <h3>Two-Factor Authentication</h3>
+          <p class="description">Enter the 6-digit code from your<br class="desktop-break"> authentication app.</p>
+          <div class="otp-container premium-otp" data-otp="premium" aria-label="Premium six digit verification code">
+            <input aria-label="Digit 1" inputmode="numeric" maxlength="1" autocomplete="one-time-code">
+            <input aria-label="Digit 2" inputmode="numeric" maxlength="1">
+            <input aria-label="Digit 3" inputmode="numeric" maxlength="1">
+            <input aria-label="Digit 4" inputmode="numeric" maxlength="1">
+            <input aria-label="Digit 5" inputmode="numeric" maxlength="1">
+            <input aria-label="Digit 6" inputmode="numeric" maxlength="1">
+          </div>
+          <p class="timer"><span aria-hidden="true">◷</span> Code expires in <strong class="timer-value">00:30</strong></p>
+          <button class="premium-verify" type="button">Verify &amp; Continue <span aria-hidden="true">→</span></button>
+          <div class="separator"><span></span>Use another method<span></span></div>
+          <div class="alternative-methods">
+            <button type="button" class="method-button qr-method"><span aria-hidden="true">▦</span> Scan QR Code</button>
+            <button type="button" class="method-button sms-method"><span aria-hidden="true">▯</span> Text Message</button>
+          </div>
+          <p class="error-message premium-error" role="alert"></p>
+          <p class="method-notice" role="status" aria-live="polite"></p>
+        </div>
+        <div class="premium-success-view" hidden>
+          <div class="large-success">✓</div>
+          <h3>Verification Successful</h3>
+          <p>Your identity has been verified successfully.</p>
+          <button class="premium-verify continue-button" type="button">Continue <span aria-hidden="true">→</span></button>
+          <button class="restart-button" type="button">Back to verification</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="code-panels" aria-label="Code snippets visible in tutorial">
+    <div class="code-panel">
+      <div class="window-bar"><i></i><i></i><i></i><span>HTML</span></div>
+      <pre><code>&lt;div class="auth-card premium-card"&gt;
+  &lt;div class="premium-default-view"&gt;
+    &lt;div class="security-badge"&gt;&lt;/div&gt;
+    &lt;h2&gt;Two-Factor Authentication&lt;/h2&gt;
+    &lt;p class="description"&gt;&lt;/p&gt;
+    &lt;div class="otp-container premium-otp"&gt;
+      &lt;input type="text" maxlength="1"
+        inputmode="numeric"&gt; &lt;!--More Input --&gt;
+    &lt;/div&gt;
+    &lt;div class="timer"&gt;&lt;/div&gt;
+    &lt;button class="premium-verify"&gt;&lt;/button&gt;
+    &lt;span&gt;Use another method&lt;/span&gt;
+    &lt;div class="alternative-methods"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="premium-success-view"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+    <div class="code-panel">
+      <div class="window-bar"><i></i><i></i><i></i><span>CSS</span></div>
+      <pre><code>.premium-otp input {
+  width: 57px; height: 62px;
+  border: 1.5px solid #dce3ed;
+  border-radius: 13px; background: #fbfcfe;
+  text-align: center; color: #172b50;
+  font-size: 24px; font-weight: 600;
+  transition: all .25s ease;
+}
+.premium-otp input:focus {
+  animation: otpFocus .3s
+    cubic-bezier(.22, .8, .3, 1);
+}
+.premium-verify {
+  background: linear-gradient(100deg,
+    #19bfc0, #267ff0);
+}</code></pre>
+    </div>
+    <div class="code-panel js-panel">
+      <div class="window-bar"><i></i><i></i><i></i><span>JavaScript</span></div>
+      <pre><code>if (code.length !== 6) {
+  basicInputs.forEach(input =&gt; {
+    input.classList.add("shake");
+  });
+  setTimeout(() =&gt; {
+    basicInputs.forEach(input =&gt;
+      input.classList.remove("shake"));
+  }, 350);
+  return;
+}</code></pre>
+    </div>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+  <p class="demo-note">Interactive front-end demo. Demo verification code: 123456.</p>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
